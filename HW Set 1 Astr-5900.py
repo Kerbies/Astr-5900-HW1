@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 def main():
     # define file name
-    file_name = "C:/Users/Kirbo/Downloads/HW01_data.txt"
+    file_name = "HW01_data.txt"
 
     # get data from txt as a np array
     data = np.genfromtxt(file_name, skip_header=1)
@@ -23,8 +23,11 @@ def main():
     g = interp(x, y, xq)
 
     # Plot data points on top of interpolation
-    plt.plot(xq, g)
-    plt.scatter(x, y)
+    plt.plot(xq, g, linestyle = 'dashed', label = 'Interpolated Data')
+    plt.scatter(x, y, marker = 'o', label = 'Original Data')
+    plt.legend()
+    plt.xlabel('x')
+    plt.ylabel('y')
     plt.show()
 
 def interp(x, y, xq):
@@ -34,8 +37,6 @@ def interp(x, y, xq):
 
     # Initialize interpolated data 
     g = np.zeros((num_xq, 1))
-
-    print(np.size(g))
 
     for i in range(num_y-1):
 
@@ -51,12 +52,14 @@ def interp(x, y, xq):
         # Domain for this linear interpolation
         D = [x_i, x[i+1]]
 
-        Truth_table = (xq <= D[1]) == (xq >= D[0])
+        Truth_table = (xq <= D[1]) & (xq >= D[0])
         Indicies = np.where(Truth_table == True)[0]
         
         for j in Indicies:
             
             g[j] = a * ( xq[j] - x_i ) + b
+
+        
 
     return g
 
