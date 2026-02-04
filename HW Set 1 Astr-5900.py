@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.interpolate import CubicSpline
 
 def main():
     # define file name
@@ -19,16 +20,26 @@ def main():
     # Define query points
     xq = np.linspace(x[0], x[-1], num_query_points)
 
-    
+    # Homemade linear interpolation
     g = interp(x, y, xq)
 
+    # Cubic Spline
+    gc = CubicSpline(x,y)
+    
+    # Get y and x values for cubic spline
+    x_cs = xq
+    y_cs = gc(x_cs)
+
     # Plot data points on top of interpolation
-    plt.plot(xq, g, linestyle = 'dashed', label = 'Interpolated Data')
+    plt.plot(xq, g, linestyle = 'dashed', label = 'Linear Interpolation')
     plt.scatter(x, y, marker = 'o', label = 'Original Data')
+    plt.plot(x_cs, y_cs, label = 'Cubic Spline', linestyle = '-')
+    plt.plot()
     plt.legend()
     plt.xlabel('x')
     plt.ylabel('y')
     plt.show()
+
 
 def interp(x, y, xq):
     # Get number of points in sample data 
